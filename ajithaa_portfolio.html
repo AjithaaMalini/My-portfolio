@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ajithaa Malini — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0e1318;
+    --surface2: #131a22;
+    --border: #1e2a35;
+    --accent: #00e5ff;
+    --accent2: #7df3c0;
+    --accent3: #ff4d6d;
+    --text: #e8edf2;
+    --muted: #5c7080;
+    --card: #0d1520;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.12s ease;
+    opacity: 0.5;
+  }
+
+  /* Grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-inner { max-width: 900px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent2);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+  }
+  .accent-word { color: var(--accent); }
+  .hero-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* Floating accent orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.12;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .orb1 { width: 400px; height: 400px; background: var(--accent); top: 10%; right: 10%; animation-delay: 0s; }
+  .orb2 { width: 300px; height: 300px; background: var(--accent2); bottom: 10%; left: 5%; animation-delay: 2s; }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:0.12;} 50%{transform:scale(1.15);opacity:0.18;} }
+
+  /* SECTION COMMON */
+  section { position: relative; z-index: 1; padding: 6rem 4rem; }
+  .section-label {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem;
+  }
+  .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+  .about-text p span { color: var(--accent2); }
+  .about-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+  .badge.active { border-color: var(--accent); color: var(--accent); }
+
+  .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+  .tl-item {
+    display: flex; gap: 1.2rem;
+    padding: 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+  .tl-item:hover { border-color: var(--accent); }
+  .tl-dot {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .tl-sub { font-size: 0.72rem; color: var(--accent2); margin-bottom: 0.3rem; }
+  .tl-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+
+  /* SKILLS */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .skill-category {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.6rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,229,255,0.06); }
+  .project-num {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .project-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 1.2rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+  .project-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .project-link {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+    text-transform: uppercase;
+  }
+  .project-link:hover { color: var(--accent); }
+  .project-card.featured { border-color: var(--accent2); }
+  .project-card.featured .project-num { color: var(--accent2); }
+  .project-card.featured .project-tag { border-color: var(--accent2); color: var(--accent2); }
+
+  /* CONTACT */
+  #contact { background: var(--bg); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .contact-item:hover { border-color: var(--accent); }
+  .contact-icon { font-size: 1rem; }
+  .contact-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .contact-val { font-size: 0.82rem; color: var(--text); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .form-group input,
+  .form-group textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 110px; }
+  .btn-send {
+    align-self: flex-start;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .btn-send:hover { background: #fff; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface);
+    z-index: 1; position: relative;
+  }
+  .footer-left { font-size: 0.7rem; color: var(--muted); }
+  .footer-right { display: flex; gap: 1.5rem; }
+  .footer-link {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    #hero, section { padding: 6rem 1.5rem 3rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; padding: 1.5rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+
+  /* Scanline flicker on hero */
+  #hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AM_</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-inner fade-in">
+    <div class="hero-tag">Available for Opportunities</div>
+    <h1>Ajithaa<br><span class="accent-word">Malini</span></h1>
+    <p class="hero-desc">
+      Data Science & Cybersecurity enthusiast. Currently an Analyst at Accenture — building secure, intelligent systems at the intersection of ML and pentesting.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2025</div>
+        <div class="stat-label">Fresher @ Accenture</div>
+      </div>
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Domain Tracks</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Curiosity Driven</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 / About</div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <div class="section-title">Who I Am</div>
+      <p>
+        I'm <span>Ajithaa Malini</span>, a tech graduate currently working as a fresher at <span>Accenture</span>. My passion lives at the crossroads of Data Science, Machine Learning, and Cybersecurity — building systems that are both intelligent and resilient.
+      </p>
+      <p>
+        I'm driven by curiosity — whether it's training ML models, finding vulnerabilities through pentesting, or analysing threats using data-driven approaches. I believe the future of security is powered by AI.
+      </p>
+      <p>
+        When I'm not coding, you'll find me diving into CTF challenges, researching threat intelligence, or experimenting with new datasets.
+      </p>
+      <div class="about-badges">
+        <span class="badge active">Data Science</span>
+        <span class="badge active">Machine Learning</span>
+        <span class="badge active">Cybersecurity</span>
+        <span class="badge active">Pentesting</span>
+        <span class="badge">Python</span>
+        <span class="badge">Networking</span>
+        <span class="badge">Threat Analysis</span>
+      </div>
+    </div>
+    <div class="fade-in" style="animation-delay:0.15s">
+      <div class="section-title" style="font-size:1.1rem; margin-bottom:1.2rem;">Experience & Education</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-title">Analyst — Accenture</div>
+            <div class="tl-sub">2025 – Present · Fresher</div>
+            <div class="tl-desc">Working in a tech consulting environment, gaining exposure to enterprise-scale systems, data workflows, and security best practices.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent2)"></div>
+          <div>
+            <div class="tl-title">B.E. / B.Tech — Computer Science</div>
+            <div class="tl-sub">Engineering Graduate</div>
+            <div class="tl-desc">Focused coursework in machine learning, network security, algorithms, and data structures. Active in tech clubs and hackathons.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent3)"></div>
+          <div>
+            <div class="tl-title">GitHub: AjithaaMalini</div>
+            <div class="tl-sub">Open Source · Projects · Learning</div>
+            <div class="tl-desc">Active GitHub profile with hands-on projects spanning ML models, security tools, and data analysis notebooks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 / Skills</div>
+  <div class="section-title fade-in">Technical Arsenal</div>
+  <p class="section-sub fade-in">The tools, frameworks, and methodologies I use to build and break things.</p>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-category">Data Science & ML</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">Seaborn</span>
+        <span class="skill-tag">Jupyter</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in" style="animation-delay:0.1s">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-category">Cybersecurity</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Network Security</span>
+        <span class="skill-tag">OWASP Top 10</span>
+        <span class="skill-tag">Threat Modelling</span>
+        <span class="skill-tag">SOC Concepts</span>
+        <span class="skill-tag">Encryption</span>
+        <span class="skill-tag">Firewalls</span>
+        <span class="skill-tag">IDS/IPS</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in" style="animation-delay:0.2s">
+      <div class="skill-icon">⚔️</div>
+      <div class="skill-category">Pentesting & Ethical Hacking</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Kali Linux</span>
+        <span class="skill-tag">Nmap</span>
+        <span class="skill-tag">Burp Suite</span>
+        <span class="skill-tag">Metasploit</span>
+        <span class="skill-tag">Wireshark</span>
+        <span class="skill-tag">OSINT</span>
+        <span class="skill-tag">SQL Injection</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in" style="animation-delay:0.3s">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-category">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git / GitHub</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">Google Colab</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 / Projects</div>
+  <div class="section-title fade-in">What I've Built</div>
+  <p class="section-sub fade-in">A selection of hands-on projects across ML, security, and data analysis. Update these with your real GitHub repos!</p>
+  <div class="projects-grid">
+    <div class="project-card featured fade-in">
+      <div class="project-num">★ Featured · 001</div>
+      <div class="project-title">Intrusion Detection System using ML</div>
+      <div class="project-desc">Built a machine learning-based IDS that classifies network traffic as benign or malicious using the NSL-KDD dataset. Achieved high accuracy with a Random Forest classifier.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Scikit-learn</span>
+        <span class="project-tag">Security</span>
+        <span class="project-tag">ML</span>
+      </div>
+      <a href="https://github.com/AjithaaMalini" class="project-link" target="_blank">→ View on GitHub</a>
+    </div>
+    <div class="project-card fade-in" style="animation-delay:0.1s">
+      <div class="project-num">002</div>
+      <div class="project-title">Phishing URL Detector</div>
+      <div class="project-desc">Developed a classification model to detect phishing URLs using feature extraction from URLs and NLP techniques. Helps identify malicious websites in real-time.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">NLP</span>
+        <span class="project-tag">Cybersecurity</span>
+      </div>
+      <a href="https://github.com/AjithaaMalini" class="project-link" target="_blank">→ View on GitHub</a>
+    </div>
+    <div class="project-card fade-in" style="animation-delay:0.2s">
+      <div class="project-num">003</div>
+      <div class="project-title">Network Vulnerability Scanner</div>
+      <div class="project-desc">A Python-based tool that scans a given IP range for open ports and known vulnerabilities, then generates a detailed HTML report of findings.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Nmap</span>
+        <span class="project-tag">Pentesting</span>
+      </div>
+      <a href="https://github.com/AjithaaMalini" class="project-link" target="_blank">→ View on GitHub</a>
+    </div>
+    <div class="project-card fade-in" style="animation-delay:0.3s">
+      <div class="project-num">004</div>
+      <div class="project-title">Data Analysis Dashboard</div>
+      <div class="project-desc">End-to-end EDA and visualisation project using real-world datasets. Includes data cleaning, feature engineering, and interactive plots with Matplotlib & Seaborn.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Pandas</span>
+        <span class="project-tag">EDA</span>
+        <span class="project-tag">Visualisation</span>
+      </div>
+      <a href="https://github.com/AjithaaMalini" class="project-link" target="_blank">→ View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">04 / Contact</div>
+  <div class="section-title fade-in">Let's Connect</div>
+  <p class="section-sub fade-in">Open to collaborations, discussions on ML/Security, and new opportunities.</p>
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <a href="https://github.com/AjithaaMalini" target="_blank" class="contact-item">
+        <span class="contact-icon">🐙</span>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-val">github.com/AjithaaMalini</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="contact-item">
+        <span class="contact-icon">💼</span>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val">Ajithaa Malini</div>
+        </div>
+      </a>
+      <div class="contact-item">
+        <span class="contact-icon">🏢</span>
+        <div>
+          <div class="contact-label">Current Role</div>
+          <div class="contact-val">Analyst @ Accenture</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val">India</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-in" style="animation-delay:0.15s">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Doe" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Hi Ajithaa, I'd love to connect about..."></textarea>
+      </div>
+      <button class="btn-send" onclick="alert('Thanks for reaching out! (Connect your backend to enable sending)')">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2025 Ajithaa Malini — Built with curiosity & caffeine.</div>
+  <div class="footer-right">
+    <a href="https://github.com/AjithaaMalini" class="footer-link" target="_blank">GitHub</a>
+    <a href="#hero" class="footer-link">Back to Top ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a,button,.btn,.btn-send').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; ring.style.transform = 'scale(1.4)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; });
+  });
+
+  // Intersection Observer for fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Nav active highlight
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    let current = '';
+    sections.forEach(s => {
+      if(window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    links.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#'+current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
